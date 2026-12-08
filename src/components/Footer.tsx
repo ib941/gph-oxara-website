@@ -30,6 +30,7 @@ export default function Footer({
               gphLabel={dict.brand.gph}
               oxaraLabel={dict.brand.oxara}
               size="md"
+              variant="stacked"
             />
             <p className="max-w-md text-sm leading-relaxed text-white/75">
               {dict.footer.tagline}

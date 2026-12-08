@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { Compass, Target, ShieldCheck, Globe2, Layers, Award, Check } from "lucide-react";
 import { isValidLocale } from "@/lib/i18n";
@@ -66,6 +67,25 @@ export default async function AboutPage({
               {about.entities.map((entity, idx) => (
                 <FadeUp key={entity.name} delay={idx * 0.08}>
                   <div className="flex h-full flex-col rounded-xl border border-[#E2E8E4] bg-[#F6F8F7] p-7">
+                    <div className="mb-4 flex h-14 items-center">
+                      {idx === 0 ? (
+                        <Image
+                          src="/images/gp-logo-stacked.png"
+                          alt={entity.name}
+                          width={160}
+                          height={112}
+                          className="h-14 w-auto object-contain"
+                        />
+                      ) : (
+                        <Image
+                          src="/images/oxara-logo.png"
+                          alt={entity.name}
+                          width={140}
+                          height={57}
+                          className="h-9 w-auto object-contain"
+                        />
+                      )}
+                    </div>
                     <h3 className="text-xl font-bold text-[#0A2220]">
                       {entity.name}
                     </h3>

@@ -7,14 +7,25 @@ export default function BrandLogos({
   gphLabel,
   oxaraLabel,
   size = "sm",
+  variant = "horizontal",
 }: {
   lang: Locale;
   gphLabel: string;
   oxaraLabel: string;
   size?: "sm" | "md";
+  variant?: "horizontal" | "stacked";
 }) {
-  const gphHeight = size === "md" ? "h-10 sm:h-11" : "h-8 sm:h-9";
   const oxaraHeight = size === "md" ? "h-7 sm:h-8" : "h-6 sm:h-7";
+  const gphSrc =
+    variant === "stacked"
+      ? "/images/gp-logo-stacked-light.png"
+      : "/images/gp-logo-horizontal-light.png";
+  const gphClass =
+    variant === "stacked"
+      ? "h-14 sm:h-16 w-auto object-contain transition-opacity group-hover:opacity-90"
+      : "h-8 sm:h-9 w-auto object-contain transition-opacity group-hover:opacity-90";
+  const gphWidth = variant === "stacked" ? 160 : 220;
+  const gphHeight = variant === "stacked" ? 120 : 56;
 
   return (
     <Link
@@ -23,11 +34,11 @@ export default function BrandLogos({
       aria-label={`${gphLabel} & ${oxaraLabel}`}
     >
       <Image
-        src="/images/gph-logo.png"
+        src={gphSrc}
         alt={gphLabel}
-        width={132}
-        height={88}
-        className={`${gphHeight} w-auto object-contain transition-opacity group-hover:opacity-90`}
+        width={gphWidth}
+        height={gphHeight}
+        className={gphClass}
         priority={size === "sm"}
       />
       <span className="h-6 w-px bg-white/20" aria-hidden="true" />

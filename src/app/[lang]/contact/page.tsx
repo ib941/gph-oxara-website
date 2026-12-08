@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { MapPin, Globe, Mail, Phone } from "lucide-react";
 import { isValidLocale } from "@/lib/i18n";
@@ -45,6 +46,13 @@ export default async function ContactPage({
           <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
             <FadeUp className="lg:col-span-5 space-y-6">
               <div className="rounded-xl border border-white/10 bg-[#0A2220] p-8 text-white">
+                <Image
+                  src="/images/gp-logo-stacked-light.png"
+                  alt={brand.gph}
+                  width={140}
+                  height={110}
+                  className="mb-5 h-16 w-auto object-contain"
+                />
                 <div className="mb-4 h-0.5 w-8 bg-[#1DB954]" aria-hidden="true" />
                 <h2 className="text-xl font-bold text-white">
                   {contact.detailsHeading}

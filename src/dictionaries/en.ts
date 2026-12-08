@@ -26,7 +26,7 @@ export const en = {
   },
   meta: {
     home: {
-      title: "Green Planet Holding & Oxara Planet Ltd. | Building Mega Projects. Closing Landmark Deals.",
+      title: "Green Planet Holding & Oxara Planet Ltd. | Developing Special Environmental Projects. Closing Landmark Deals.",
       description:
         "A Saudi-led team that originates, structures, finances and delivers large industrial, real estate and sustainability projects across Saudi Arabia and the GCC.",
     },
@@ -59,7 +59,7 @@ export const en = {
   home: {
     hero: {
       eyebrow: "Riyadh · Kingdom of Saudi Arabia · GCC",
-      headline: "Building Mega Projects. Closing Landmark Deals.",
+      headline: "Developing Special Environmental Projects. Closing Landmark Deals.",
       subheadline:
         "A Saudi-led team that originates, structures, finances and delivers large industrial, real estate and sustainability projects across Saudi Arabia and the GCC.",
       primaryCta: "Explore Our Services",
