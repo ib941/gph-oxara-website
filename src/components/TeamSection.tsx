@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { X, GraduationCap, Briefcase, Award, Languages, ArrowUpRight } from "lucide-react";
+import { X, GraduationCap, Briefcase, Award, Languages, ArrowUpRight, Compass } from "lucide-react";
 import type { Dictionary } from "@/dictionaries/en";
 import FadeUp from "./FadeUp";
 
@@ -158,6 +158,25 @@ export default function TeamSection({ team }: { team: Dictionary["team"] }) {
             </div>
 
             <div className="overflow-y-auto px-6 py-6 space-y-7 sm:px-8">
+              {selected.fullProfile.boardFocus && selected.fullProfile.boardFocus.length > 0 && (
+                <section>
+                  <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1DB954]">
+                    <Compass className="h-4 w-4" aria-hidden="true" />
+                    <span>{team.modalSections.boardFocus}</span>
+                  </h2>
+                  <ul className="mt-2.5 grid gap-2 sm:grid-cols-2">
+                    {selected.fullProfile.boardFocus.map((item) => (
+                      <li
+                        key={item}
+                        className="rounded-md border border-[#E2E8E4] bg-[#F6F8F7] px-3.5 py-2.5 text-xs font-medium leading-relaxed text-[#0A2220]"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
               <section>
                 <h2 className="text-xs font-bold uppercase tracking-widest text-[#1DB954]">
                   {team.modalSections.summary}
@@ -247,6 +266,25 @@ export default function TeamSection({ team }: { team: Dictionary["team"] }) {
                   <ul className="mt-2.5 space-y-1 text-xs leading-relaxed text-[#3A4A3F]">
                     {selected.fullProfile.languages.map((langItem) => (
                       <li key={langItem}>{langItem}</li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              {selected.fullProfile.boardFocus && selected.fullProfile.boardFocus.length > 0 && (
+                <section>
+                  <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#1DB954]">
+                    <Compass className="h-4 w-4" aria-hidden="true" />
+                    <span>{team.modalSections.boardFocus}</span>
+                  </h2>
+                  <ul className="mt-2.5 grid gap-2 sm:grid-cols-2">
+                    {selected.fullProfile.boardFocus.map((item) => (
+                      <li
+                        key={item}
+                        className="rounded-md border border-[#E2E8E4] bg-[#F6F8F7] px-3.5 py-2.5 text-xs font-medium leading-relaxed text-[#0A2220]"
+                      >
+                        {item}
+                      </li>
                     ))}
                   </ul>
                 </section>

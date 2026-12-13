@@ -10,6 +10,7 @@ export interface TeamFullProfile {
     bullets: string[];
   }[];
   achievements: string[];
+  boardFocus?: string[];
 }
 
 export interface TeamMember {
@@ -570,6 +571,7 @@ export const en = {
       expertise: "Core Expertise",
       experience: "Career History & Responsibilities",
       achievements: "Selected Achievements",
+      boardFocus: "Board Focus",
     },
     members: [
       {
@@ -658,6 +660,78 @@ export const en = {
             "Founded and led multiple investment and operating platforms across MENA, Europe, and the USA",
             "Senior roles at Aramco, Citicorp, SAMBA, GIC, State Street Global Advisors, Deutsche Bank, and Clariden (Credit Suisse)",
             "Developed major international partnerships and joint ventures in Saudi Arabia and globally",
+          ],
+        },
+      },
+      {
+        id: "nassmah-brooks",
+        name: "Nassmah Brooks",
+        role: "Director, International Projects",
+        entity: "NasRon, Inc.",
+        image: "/images/nassmah-brooks.png",
+        shortHighlight: "40+ years in engineering, energy projects and global partnerships",
+        shortBio:
+          "A senior engineering and global strategy leader with 40+ years across manufacturing engineering, large-scale infrastructure and energy projects, international development, consulting, and cross-cultural advisory. Brings a board-level view linking technical execution, partnerships, and stakeholders.",
+        fullProfile: {
+          summary:
+            "A senior engineering and global strategy leader with 40+ years across manufacturing engineering, large-scale infrastructure and energy projects, international development, consulting, and cross-cultural advisory. Brings a board-level view linking technical execution, partnerships, and stakeholders.",
+          education: [
+            "Boston University — Graduate, Manufacturing Engineering",
+            "University of California, Berkeley — Linguistics",
+            "Governor's Magnet School for Math & Science — Volunteer leader, program design",
+          ],
+          languages: [],
+          expertise: [
+            "Energy & Infrastructure Projects",
+            "Global Partnerships & Ventures",
+            "Engineering & Manufacturing",
+            "Middle East Cultural & Linguistic Fluency",
+            "Globalization & Localization",
+            "Cross-Cultural Stakeholder Communication",
+          ],
+          experience: [
+            {
+              org: "BreezeLinguistics",
+              title: "Founder | Cultural & Language Advisory",
+              meta: "Advisory",
+              bullets: [
+                "Leads a consultancy in cultural and language analysis.",
+                "Develops and implements globalization and localization programs.",
+                "Advises organizations on Middle Eastern cultural and linguistic nuances.",
+              ],
+            },
+            {
+              org: "Nasron | RBBrooks & Associates",
+              title: "Partner | Global Consulting Firms",
+              meta: "International Partnerships",
+              bullets: [
+                "Contributes to engineering initiatives at Nasron.",
+                "Drives initiatives and global collaboration at RBBrooks.",
+                "Develops international partnerships across multinational ventures.",
+                "Focus on strengthening U.S.–Saudi commercial collaboration.",
+              ],
+            },
+            {
+              org: "Bechtel Corporation",
+              title: "Projects Management | International Projects",
+              meta: "Global Infrastructure",
+              bullets: [
+                "Began an engineering career at Bechtel Corporation.",
+                "Contributed to large-scale infrastructure projects worldwide.",
+                "Built the foundation for leading complex multinational ventures.",
+              ],
+            },
+          ],
+          boardFocus: [
+            "Scale-up, infrastructure & industrial partnerships",
+            "U.S.–Middle East relationship building",
+          ],
+          achievements: [
+            "40+ years of engineering & global experience",
+            "Energy & infrastructure projects at Bechtel",
+            "Founded the BreezeLinguistics consultancy",
+            "Partner in two global consulting firms",
+            "Built programs at a Governor's Magnet School",
           ],
         },
       },
@@ -858,17 +932,6 @@ export const en = {
           ],
         },
       },
-      {
-        id: "nassmah-brooks",
-        name: "Nassmah Brooks",
-        role: "Director, International Projects",
-        entity: "Green Planet Holding & Oxara Planet Ltd.",
-        image: "/images/nassmah-brooks.png",
-        shortHighlight: "30+ years in engineering, energy projects and global partnerships",
-        shortBio:
-          "30+ years in engineering, energy projects and global partnerships, advancing cross-border technology alliances and international project delivery across Saudi Arabia and global markets.",
-        fullProfile: null,
-      },
     ] as TeamMember[],
     expertiseSection: {
       eyebrow: "Capabilities Matrix",
@@ -1003,24 +1066,27 @@ export const en = {
       subheading: "Share an overview of your project, mandate, or investment criteria.",
       name: "Full Name",
       namePlaceholder: "e.g., Abdullah Al-Mansour",
-      company: "Company / Institution",
+      company: "Company / Institution (Optional)",
       companyPlaceholder: "e.g., Horizon Capital Partners",
       email: "Business Email",
       emailPlaceholder: "name@company.com",
       role: "I am an",
       roles: [
-        { value: "investor", label: "Investor" },
-        { value: "project-owner", label: "Project Owner" },
-        { value: "partner", label: "Technology / Strategic Partner" },
+        { value: "Investor", label: "Investor" },
+        { value: "Project Owner", label: "Project Owner" },
+        { value: "Partner", label: "Technology / Strategic Partner" },
       ],
       message: "Project or Inquiry Details",
       messagePlaceholder: "Briefly describe your project scope, sector, capital requirements, or partnership inquiry...",
       submit: "Submit Inquiry",
+      submitting: "Sending Inquiry...",
+      errorGeneric: "Unable to send your message right now. Please try again later.",
+      errorRateLimit: "Too many requests. Please wait a few minutes before trying again.",
       errors: {
-        name: "Please enter your full name.",
-        company: "Please enter your company or institution name.",
+        name: "Please enter your full name (2–100 characters).",
+        company: "Company name must be 120 characters or fewer.",
         email: "Please enter a valid business email address.",
-        message: "Please provide a brief description of your inquiry (at least 10 characters).",
+        message: "Please provide a brief description of your inquiry (10–3,000 characters).",
       },
       success: {
         title: "Inquiry Received",

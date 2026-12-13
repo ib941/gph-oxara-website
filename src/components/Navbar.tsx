@@ -16,7 +16,8 @@ export default function Navbar({
   dict: Dictionary;
 }) {
   const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [openedPath, setOpenedPath] = useState<string | null>(null);
+  const mobileOpen = openedPath === pathname;
 
   const otherLang: Locale = lang === "en" ? "ar" : "en";
 
@@ -40,13 +41,9 @@ export default function Navbar({
   ];
 
   useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
     if (!mobileOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
+      if (e.key === "Escape") setOpenedPath(null);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
@@ -119,7 +116,7 @@ export default function Navbar({
           </Link>
           <button
             type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
+            onClick={() => setOpenedPath((prev) => (prev === pathname ? null : pathname))}
             className="inline-flex items-center justify-center rounded-md border border-white/15 p-2 text-white hover:bg-white/10"
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? dict.nav.menuClose : dict.nav.menuOpen}
@@ -138,7 +135,7 @@ export default function Navbar({
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={() => setOpenedPath(null)}
                   className={`rounded-md px-3 py-2.5 text-base font-medium transition-colors ${
                     active
                       ? "bg-[#0F2E2B] text-[#22C55E]"
@@ -151,7 +148,7 @@ export default function Navbar({
             })}
             <Link
               href={`/${lang}/contact`}
-              onClick={() => setMobileOpen(false)}
+              onClick={() => setOpenedPath(null)}
               className="mt-3 inline-flex items-center justify-center rounded-md bg-[#1DB954] px-4 py-3 text-sm font-semibold text-[#0A2220] hover:bg-[#22C55E]"
             >
               {dict.nav.cta}
