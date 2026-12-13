@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { MapPin, Globe, Mail, Phone } from "lucide-react";
+import { MapPin, Globe, Mail } from "lucide-react";
 import { isValidLocale } from "@/lib/i18n";
 import { getDictionary } from "@/dictionaries";
 import PageHeader from "@/components/PageHeader";
@@ -103,20 +103,6 @@ export default async function ContactPage({
                         >
                           {brand.email}
                         </a>
-                      </dd>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3.5">
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#0F2E2B] text-[#22C55E]">
-                      <Phone className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <dt className="text-xs font-semibold uppercase tracking-wider text-white/60">
-                        {contact.labels.phone}
-                      </dt>
-                      <dd className="mt-1 text-sm font-medium text-white" dir="ltr">
-                        {brand.phone}
                       </dd>
                     </div>
                   </div>

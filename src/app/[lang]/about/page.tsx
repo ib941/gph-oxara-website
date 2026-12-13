@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Compass, Target, ShieldCheck, Globe2, Layers, Award, Check } from "lucide-react";
+import { Compass, Target, ShieldCheck, Globe2, Layers, Award, Check, Sparkles } from "lucide-react";
 import { isValidLocale } from "@/lib/i18n";
 import { getDictionary } from "@/dictionaries";
 import PageHeader from "@/components/PageHeader";
@@ -181,8 +181,46 @@ export default async function AboutPage({
         </div>
       </section>
 
+      {/* Core Capabilities (7 items + Vision 2030 Callout) */}
+      <section className="border-t border-[#E2E8E4] bg-white py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow={about.coreCapabilities.eyebrow}
+            title={about.coreCapabilities.title}
+            subtitle={about.coreCapabilities.subtitle}
+            className="mb-12"
+          />
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {about.coreCapabilities.items.map((capability, idx) => (
+              <FadeUp key={capability} delay={idx * 0.04}>
+                <div className="flex h-full flex-col justify-between rounded-lg border border-[#E2E8E4] bg-[#F6F8F7] p-6">
+                  <span className="text-xs font-bold tracking-widest text-[#1DB954]">
+                    0{idx + 1}
+                  </span>
+                  <p className="mt-4 text-sm font-bold leading-snug text-[#0A2220]">
+                    {capability}
+                  </p>
+                </div>
+              </FadeUp>
+            ))}
+
+            <FadeUp delay={0.3}>
+              <div className="flex h-full flex-col justify-between rounded-lg border border-[#1DB954]/40 bg-[#0A2220] p-6 text-white">
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-[#1DB954]/20 text-[#22C55E]">
+                  <Sparkles className="h-5 w-5" aria-hidden="true" />
+                </span>
+                <p className="mt-4 text-base font-bold leading-snug text-[#22C55E]">
+                  {about.coreCapabilities.vision2030Callout}
+                </p>
+              </div>
+            </FadeUp>
+          </div>
+        </div>
+      </section>
+
       {/* Institutional Track Record Strip */}
-      <section className="border-t border-[#E2E8E4] bg-white py-20">
+      <section className="border-t border-[#E2E8E4] bg-[#F6F8F7] py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={about.trackRecord.eyebrow}
@@ -193,7 +231,7 @@ export default async function AboutPage({
           <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {about.trackRecord.institutions.map((inst, idx) => (
               <FadeUp key={inst} delay={idx * 0.04}>
-                <div className="flex h-full items-center border-s-2 border-[#1DB954] bg-[#F6F8F7] px-5 py-4 text-sm font-bold text-[#0A2220]">
+                <div className="flex h-full items-center border-s-2 border-[#1DB954] bg-white px-5 py-4 text-sm font-bold text-[#0A2220]">
                   {inst}
                 </div>
               </FadeUp>

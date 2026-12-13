@@ -8,7 +8,6 @@ type FormValues = {
   name: string;
   company: string;
   email: string;
-  phone: string;
   role: string;
   message: string;
 };
@@ -24,7 +23,6 @@ export default function ContactForm({
     name: "",
     company: "",
     email: "",
-    phone: "",
     role: formDict.roles[0]?.value ?? "investor",
     message: "",
   });
@@ -38,9 +36,6 @@ export default function ContactForm({
     if (!v.company.trim()) errs.company = formDict.errors.company;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim())) {
       errs.email = formDict.errors.email;
-    }
-    if (!v.phone.trim() || v.phone.trim().length < 6) {
-      errs.phone = formDict.errors.phone;
     }
     if (v.message.trim().length < 10) {
       errs.message = formDict.errors.message;
@@ -64,7 +59,6 @@ export default function ContactForm({
       name: true,
       company: true,
       email: true,
-      phone: true,
       role: true,
       message: true,
     });
@@ -78,7 +72,6 @@ export default function ContactForm({
       name: "",
       company: "",
       email: "",
-      phone: "",
       role: formDict.roles[0]?.value ?? "investor",
       message: "",
     });
@@ -198,45 +191,23 @@ export default function ContactForm({
         </div>
 
         <div>
-          <label htmlFor="contact-phone" className="block text-xs font-semibold uppercase tracking-wider text-[#0A2220]">
-            {formDict.phone}
+          <label htmlFor="contact-role" className="block text-xs font-semibold uppercase tracking-wider text-[#0A2220]">
+            {formDict.role}
           </label>
-          <input
-            id="contact-phone"
-            name="tel"
-            type="tel"
-            dir="ltr"
-            autoComplete="tel"
-            value={values.phone}
-            onChange={(e) => handleChange("phone", e.target.value)}
-            onBlur={() => handleBlur("phone")}
-            placeholder={formDict.phonePlaceholder}
-            aria-invalid={Boolean(touched.phone && errors.phone)}
-            className={inputClass(Boolean(touched.phone && errors.phone))}
-          />
-          {touched.phone && errors.phone && (
-            <p className="mt-1.5 text-xs text-red-700">{errors.phone}</p>
-          )}
+          <select
+            id="contact-role"
+            name="role"
+            value={values.role}
+            onChange={(e) => handleChange("role", e.target.value)}
+            className={inputClass(false)}
+          >
+            {formDict.roles.map((r) => (
+              <option key={r.value} value={r.value}>
+                {r.label}
+              </option>
+            ))}
+          </select>
         </div>
-      </div>
-
-      <div>
-        <label htmlFor="contact-role" className="block text-xs font-semibold uppercase tracking-wider text-[#0A2220]">
-          {formDict.role}
-        </label>
-        <select
-          id="contact-role"
-          name="role"
-          value={values.role}
-          onChange={(e) => handleChange("role", e.target.value)}
-          className={inputClass(false)}
-        >
-          {formDict.roles.map((r) => (
-            <option key={r.value} value={r.value}>
-              {r.label}
-            </option>
-          ))}
-        </select>
       </div>
 
       <div>

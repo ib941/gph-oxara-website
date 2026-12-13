@@ -97,16 +97,18 @@ export default function TeamSection({ team }: { team: Dictionary["team"] }) {
                 </p>
               </div>
 
-              <div className="mt-6 border-t border-[#E2E8E4] pt-5">
-                <button
-                  type="button"
-                  onClick={() => setSelected(member)}
-                  className="inline-flex items-center gap-2 rounded-md bg-[#0A2220] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#1DB954] hover:text-[#0A2220]"
-                >
-                  <span>{team.viewProfile}</span>
-                  <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
-                </button>
-              </div>
+              {member.fullProfile && (
+                <div className="mt-6 border-t border-[#E2E8E4] pt-5">
+                  <button
+                    type="button"
+                    onClick={() => setSelected(member)}
+                    className="inline-flex items-center gap-2 rounded-md bg-[#0A2220] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#1DB954] hover:text-[#0A2220]"
+                  >
+                    <span>{team.viewProfile}</span>
+                    <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden="true" />
+                  </button>
+                </div>
+              )}
             </article>
           </FadeUp>
         ))}
@@ -119,7 +121,7 @@ export default function TeamSection({ team }: { team: Dictionary["team"] }) {
         aria-labelledby={selected ? `profile-title-${selected.id}` : undefined}
         className="m-auto max-h-[88vh] w-[min(92vw,48rem)] rounded-xl border border-[#E2E8E4] bg-white p-0 text-[#0A2220] shadow-2xl open:flex open:flex-col"
       >
-        {selected && (
+        {selected && selected.fullProfile && (
           <>
             <div className="flex items-start justify-between gap-4 border-b border-white/10 bg-[#0A2220] px-6 py-6 text-white sm:px-8">
               <div className="flex items-center gap-4">

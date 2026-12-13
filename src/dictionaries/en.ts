@@ -1,3 +1,39 @@
+export interface TeamFullProfile {
+  summary: string;
+  education: string[];
+  languages: string[];
+  expertise: string[];
+  experience: {
+    org: string;
+    title: string;
+    meta: string;
+    bullets: string[];
+  }[];
+  achievements: string[];
+}
+
+export interface TeamMember {
+  id: string;
+  name: string;
+  role: string;
+  entity: string;
+  image: string;
+  shortHighlight: string;
+  shortBio: string;
+  fullProfile: TeamFullProfile | null;
+}
+
+export interface PartnerItem {
+  id: string;
+  name: string;
+  country: string;
+  logo: string | null;
+  focus: string;
+  capability: string;
+  technology: string;
+  credentials: string;
+}
+
 export const en = {
   lang: "en" as "en" | "ar",
   dir: "ltr" as "ltr" | "rtl",
@@ -7,9 +43,7 @@ export const en = {
     combined: "Green Planet Holding & Oxara Planet Ltd.",
     location: "Riyadh, Kingdom of Saudi Arabia",
     website: "www.greenplanet.com.sa",
-    email: "info@greenplanet.com.sa",
-    phone: "+966 5X XXX XXXX",
-    placeholderNote: "Placeholder contact detail",
+    email: "km@greenplanet.com.sa",
   },
   nav: {
     home: "Home",
@@ -26,42 +60,42 @@ export const en = {
   },
   meta: {
     home: {
-      title: "Green Planet Holding & Oxara Planet Ltd. | Developing Special Environmental Projects. Closing Landmark Deals.",
+      title: "Green Planet Holding & Oxara Planet Ltd. | Developing Waste & Environmental Projects",
       description:
-        "A Saudi-led team that originates, structures, finances and delivers large industrial, real estate and sustainability projects across Saudi Arabia and the GCC.",
+        "We develop, finance and deliver waste management projects in Saudi Arabia and the GCC.",
     },
     about: {
       title: "About Us | Green Planet Holding & Oxara Planet Ltd.",
       description:
-        "Saudi-led, Saudi-managed group turning complex opportunities into bankable, delivered mega projects across the Kingdom and the GCC.",
+        "Saudi-led, Saudi-managed group connecting capital, technology and expertise to deliver lasting economic and environmental value across Saudi Arabia & GCC.",
     },
     services: {
       title: "What We Do & Services | Green Planet Holding & Oxara Planet Ltd.",
       description:
-        "Six connected services from industrial and real estate mega projects to financial advisory, deal structuring, and waste transformation.",
+        "Environmental and waste projects, industrial and real estate projects, deal structuring, financial advisory, investor relations, and consultancy.",
     },
     team: {
       title: "Leadership Team | Green Planet Holding & Oxara Planet Ltd.",
       description:
-        "Over 75 years of combined leadership experience across investment banking, engineering, municipal infrastructure, and industrial automation.",
+        "75+ years of combined leadership experience across banking, engineering, government and industry.",
     },
     partners: {
-      title: "Global Partners & Sectors | Green Planet Holding & Oxara Planet Ltd.",
+      title: "Technology Partners & Sectors | Green Planet Holding & Oxara Planet Ltd.",
       description:
-        "Connecting proven international technology from the USA, China, and Singapore with Saudi and GCC opportunities.",
+        "Proven international technologies and delivery capabilities from CUCDE, CPG, ENCINA, ARTI, and BHS.",
     },
     contact: {
       title: "Contact Us | Green Planet Holding & Oxara Planet Ltd.",
       description:
-        "Partner with Green Planet Holding & Oxara Planet Ltd. in Riyadh for mega projects, capital advisory, and circular economy ventures.",
+        "Connect with Green Planet Holding & Oxara Planet Ltd. in Riyadh for waste management, environmental, and infrastructure projects.",
     },
   },
   home: {
     hero: {
-      eyebrow: "Riyadh · Kingdom of Saudi Arabia · GCC",
-      headline: "Developing Special Environmental Projects. Closing Landmark Deals.",
+      eyebrow: "Green Planet Holding · Oxara Planet Ltd. · Riyadh",
+      headline: "Developing Waste & Environmental Projects.",
       subheadline:
-        "A Saudi-led team that originates, structures, finances and delivers large industrial, real estate and sustainability projects across Saudi Arabia and the GCC.",
+        "We develop, finance and deliver waste management projects in Saudi Arabia and the GCC.",
       primaryCta: "Explore Our Services",
       secondaryCta: "Talk to Our Team",
     },
@@ -84,25 +118,120 @@ export const en = {
       },
     ],
     intro: {
-      eyebrow: "Dual-Entity Platform",
-      title: "Capital, Technology & Execution Under One Roof",
+      eyebrow: "Who We Are",
+      title: "One team, from opportunity to delivery",
       description:
-        "Green Planet Holding and Oxara Planet Ltd. bring together leaders from engineering, banking, government, construction and industry. We take projects from first idea to signed deal — and stay with them through delivery. Investors get a trusted local partner. Project owners get capital, technology and execution under one roof.",
+        "Green Planet Holding sources equity and funding, structures ventures, and holds long-term equity. Our engineering team evaluates technologies, runs due diligence and manages delivery.",
       learnMore: "About Our Group",
       entities: [
         {
           name: "Green Planet Holding",
-          role: "Strategy, Investment & Partnerships",
+          role: "Equity, Structuring & Ventures",
           description:
-            "Leads group strategic direction, investment origination, capital structuring, investor relations, and international joint ventures across industrial and sustainability sectors.",
+            "Sources equity and funding, structures ventures, and holds long-term equity across waste management and environmental projects.",
         },
         {
           name: "Oxara Planet Ltd.",
-          role: "Engineering, Evaluation & Execution",
+          role: "Engineering, Due Diligence & Delivery",
           description:
-            "Leads technical-commercial evaluation, feasibility optimization, engineering oversight, regulatory alignment, and mega project execution through handover.",
+            "Evaluates technologies, runs technical-commercial due diligence, and manages project delivery through handover.",
         },
       ],
+      pillars: [
+        {
+          title: "Local Expertise",
+          description:
+            "Deep knowledge of Saudi Arabia's municipal and environmental sectors: regulation, market dynamics, and operational challenges.",
+        },
+        {
+          title: "Global Partnerships",
+          description:
+            "A network of regional and international partners, technology providers and industry experts in waste, sustainability and infrastructure.",
+        },
+        {
+          title: "Sustainable Impact",
+          description:
+            "Local knowledge and global capability to develop innovative projects and sustainable solutions aligned with Saudi Vision 2030.",
+        },
+      ],
+    },
+    saudiOpportunity: {
+      eyebrow: "Saudi Vision 2030 & MWAN",
+      title: "The Saudi Opportunity",
+      subtitle:
+        "Saudi Arabia will turn waste from a costly disposal burden into a lucrative private-sector investment market.",
+      metrics: [
+        {
+          value: "110m+ t",
+          label: "of waste generated in the Kingdom every year",
+        },
+        {
+          value: "90%",
+          label: "of all waste to be diverted from landfill by 2040",
+        },
+        {
+          value: "SAR 420b",
+          label: "in investment opportunities for the private sector by 2040",
+        },
+        {
+          value: "230+",
+          label: "landfills in operation today, many not engineered",
+        },
+      ],
+      targetsHeading: "2035 Landfill Diversion Targets by Waste Stream",
+      targets: [
+        {
+          value: "81%",
+          percent: 81,
+          stream: "Municipal Solid Waste",
+          description: "of municipal solid waste recycled; the rest goes to waste-to-energy",
+        },
+        {
+          value: "85%",
+          percent: 85,
+          stream: "Industrial Hazardous Waste",
+          description: "of industrial hazardous waste diverted from landfill",
+        },
+        {
+          value: "57%",
+          percent: 57,
+          stream: "Construction & Demolition",
+          description: "of construction and demolition waste diverted from landfill",
+        },
+      ],
+      mwanNote:
+        "In 2026, MWAN launched 27 investment opportunities to build and run 33 waste facilities, worth over SAR 2 billion.",
+      source: "Sources: U.S. Dept. of Commerce; MWAN (Arab News, Ajel 2026); Invest Saudi.",
+    },
+    globalTrends: {
+      eyebrow: "Global Market Context",
+      title: "Global Market Trends",
+      subtitle:
+        "Waste volumes and costs are rising worldwide. New mandates create demand for recovered materials and circular fuels.",
+      stats: [
+        {
+          value: "2.1b → 3.8b tonnes",
+          description: "Municipal solid waste generated worldwide, 2023 to 2050 (UNEP).",
+        },
+        {
+          value: "USD 640b/year",
+          description: "Global cost of waste by 2050 without urgent action, up from USD 361B in 2020 (UNEP).",
+        },
+        {
+          value: "USD 37b → 52b",
+          description: "Global waste-to-energy market, 2025 to 2034. Asia-Pacific holds 48% (Fortune Business Insights).",
+        },
+        {
+          value: "2% → 70%",
+          description: "EU mandate for sustainable aviation fuel, 2025 to 2050, with 6% in 2030 and 20% in 2035 (EASA).",
+        },
+        {
+          value: "1 billion+",
+          description: "End-of-life tires are discarded every year: feedstock for diesel, steel and recovered carbon black.",
+        },
+      ],
+      source:
+        "Sources: UNEP Global Waste Management Outlook 2024; Fortune Business Insights; EASA; University of Michigan Erb Institute.",
     },
     servicesPreview: {
       eyebrow: "What We Do",
@@ -121,40 +250,40 @@ export const en = {
         {
           step: "01",
           title: "Originate",
-          description: "We identify and screen opportunities with real market demand.",
+          description: "Identify and screen opportunities with real demand",
         },
         {
           step: "02",
           title: "Assess",
-          description: "We test technical, commercial and regulatory feasibility.",
+          description: "Test technical, commercial and regulatory feasibility",
         },
         {
           step: "03",
           title: "Structure",
-          description: "We design the deal, the partnership and the financing.",
+          description: "Design the deal, partnership and financing",
         },
         {
           step: "04",
-          title: "Engage Investors",
-          description: "We present the case and secure capital commitments.",
+          title: "Raise",
+          description: "Present the case and secure capital commitments",
         },
         {
           step: "05",
           title: "Close",
-          description: "We negotiate terms and take the deal to signature and financial close.",
+          description: "Negotiate terms through financial close",
         },
         {
           step: "06",
           title: "Deliver",
-          description: "We manage execution and keep investors informed until handover.",
+          description: "Manage execution and report through handover",
         },
       ],
     },
     partnersPreview: {
-      eyebrow: "Global Technology Network",
-      title: "Global Partners, Regional Value",
+      eyebrow: "Technology Partners",
+      title: "Our Technology Partners",
       subtitle:
-        "We connect proven international technology capabilities from the United States, China, and Singapore with high-impact opportunities in Saudi Arabia and the GCC.",
+        "Proven international technologies and delivery capabilities from the United States, China, and Singapore connected with Saudi and GCC opportunities.",
       cta: "Explore Partners & Sectors",
     },
     ctaBanner: {
@@ -168,41 +297,41 @@ export const en = {
   about: {
     eyebrow: "Who We Are",
     title: "Saudi-Led. Globally Connected. Built to Deliver.",
-    lead: "We are a Saudi-led, Saudi-managed group that turns complex opportunities into bankable, delivered projects.",
+    lead: "One team, from opportunity to delivery — turning sound ideas into bankable, delivered environmental and infrastructure projects.",
     storyParagraphs: [
-      "Green Planet Holding leads strategy, investment and partnerships. Oxara Planet Ltd. leads engineering, project evaluation and execution.",
+      "Green Planet Holding sources equity and funding, structures ventures, and holds long-term equity. Oxara Planet Ltd. and our engineering team evaluate technologies, run due diligence and manage delivery.",
       "Our strength is our people: decades of senior experience across finance, engineering, government regulation, construction and industrial operations. That cross-sector depth lets us see a project the way every stakeholder sees it — the investor, the regulator, the engineer and the operator.",
     ],
     entitiesHeading: "Two Complementary Entities",
     entities: [
       {
         name: "Green Planet Holding",
-        subtitle: "Strategy, Investment & Partnerships",
+        subtitle: "Equity, Structuring & Ventures",
         points: [
-          "Leads strategic direction, investment agenda, and cross-border portfolio growth",
-          "Originates industrial, real estate, and circular economy ventures",
+          "Sources equity and funding, structures ventures, and holds long-term equity",
+          "Originates environmental, waste, industrial, and real estate opportunities",
           "Structures joint ventures, capital raises, and institutional investor partnerships",
           "Advances international technology alliances across the USA, Europe, and Asia",
         ],
       },
       {
         name: "Oxara Planet Ltd.",
-        subtitle: "Engineering, Evaluation & Execution",
+        subtitle: "Engineering, Due Diligence & Delivery",
         points: [
-          "Leads international engineering projects and technical-commercial due diligence",
+          "Evaluates technologies and runs technical-commercial due diligence",
           "Optimizes feasibility, regulatory compliance, and performance-based contracting",
           "Oversees EPC coordination, plant licensing, and operational readiness",
-          "Delivers disciplined project governance from site assessment to handover",
+          "Manages project execution and reporting through handover",
         ],
       },
     ],
     vision: {
       label: "Our Vision",
-      text: "To be the region's most trusted partner for mega projects that create lasting economic and environmental value.",
+      text: "To be among the region's trusted partners for projects creating lasting economic and environmental value.",
     },
     mission: {
       label: "Our Mission",
-      text: "To connect capital, technology and expertise — originating, structuring and closing projects that deliver returns for investors and progress for Saudi Arabia.",
+      text: "To connect capital, technology and expertise, turning sound ideas into projects that deliver returns and progress for Saudi Arabia & GCC.",
     },
     whyUs: {
       eyebrow: "Our Advantage",
@@ -210,21 +339,38 @@ export const en = {
       pillars: [
         {
           title: "Saudi Leadership",
-          description: "Local management with deep government and market relationships across the Kingdom and the GCC.",
+          description: "Local management that knows municipal and environmental regulations",
         },
         {
-          title: "Global Reach",
-          description: "International technology and finance partners across the USA, Europe and Asia.",
+          title: "Global Partnerships",
+          description:
+            "Financial ties in KSA, the US, Europe, and Asia; US, China, and Singapore technology partners",
         },
         {
-          title: "End-to-End Capability",
-          description: "From feasibility and financing to contracting, plant licensing, and delivery.",
+          title: "Feasibility to Financial Close",
+          description: "Capital, due diligence, and local execution",
         },
         {
-          title: "Proven Record",
-          description: "Senior roles at Aramco, Citicorp, SAMBA, Deutsche Bank, State Street, MoMAH, and Veolia.",
+          title: "Leadership Track Record",
+          description: "Executives held leading roles at Aramco, Citicorp, Deutsche Bank, MoMAH, Veolia",
         },
       ],
+    },
+    coreCapabilities: {
+      eyebrow: "Core Capabilities",
+      title: "Core Capabilities",
+      subtitle:
+        "Integrated municipal, environmental, regulatory, and investment capabilities built for Saudi Arabia and the GCC.",
+      items: [
+        "Municipal & environmental sector expertise",
+        "Waste management & circular economy solutions",
+        "Infrastructure & environmental project development",
+        "Environmental & regulatory expertise",
+        "Regional & international partnerships",
+        "Technology transfer & localization",
+        "Investment opportunity identification & project development",
+      ],
+      vision2030Callout: "Aligned with Saudi Vision 2030",
     },
     trackRecord: {
       eyebrow: "Institutional Pedigree",
@@ -249,107 +395,156 @@ export const en = {
       "We offer six connected services. Clients can engage us for one mandate, or for the full journey from idea to financial close and delivery.",
     coreServices: [
       {
-        id: "mega-projects",
+        id: "waste-transformation",
         number: "01",
-        title: "Industrial & Real Estate Mega Projects",
-        summary: "Originate, develop and manage large plants, infrastructure and developments.",
+        title: "Environmental & Waste Projects",
+        summary: "Waste-to-energy, sustainable fuels, chemicals, and recyclable materials.",
         description:
-          "We originate, develop and manage large-scale industrial plants, infrastructure and real estate developments. We assess feasibility and technical-commercial fit, select partners and contractors, and lead delivery to time and budget.",
+          "Technology selection with our partners, feasibility, licensing support, EPC coordination and plant start-up — converting waste into energy, sustainable fuels, chemicals, and recyclable materials.",
       },
       {
-        id: "investor-relations",
+        id: "mega-projects",
         number: "02",
-        title: "Investor Relations",
-        summary: "Investment cases, investor presentations and ongoing reporting.",
+        title: "Industrial & Real Estate Projects",
+        summary: "Develop and manage large plants, infrastructure and developments.",
         description:
-          "We are the bridge between projects and capital. We prepare investment cases, present to local and international investors, and keep them informed with clear, regular reporting throughout the project life.",
+          "Feasibility, partner and contractor selection, and project management to time and budget across large-scale industrial plants, infrastructure, and real estate developments.",
       },
       {
         id: "deal-structuring",
         number: "03",
-        title: "Deal Structuring & Closing",
-        summary: "JVs, acquisitions, BOT and PPP, negotiated to financial close.",
+        title: "Deal Structuring & Negotiation",
+        summary: "JVs, acquisitions, BOT and PPP.",
         description:
-          "We close deals. Our team structures joint ventures, acquisitions, BOT and PPP arrangements, negotiates terms with all parties, and carries transactions through to signature and financial close.",
+          "JV, acquisition, BOT and PPP structures, term sheets and negotiation through signature and financial close.",
       },
       {
         id: "financial-advisory",
         number: "04",
-        title: "Financial Advisory",
-        summary: "Project finance, capital raising, asset-based and Islamic finance.",
+        title: "Financial Advisory & Capital Raising",
+        summary: "Financial models, debt and equity, project and Islamic finance.",
         description:
-          "We advise on project finance, capital raising, asset-based and Islamic finance, and wealth structuring — drawing on senior experience at leading global banks and asset managers.",
+          "Financial models; project, asset-based and Islamic finance; and debt and equity raising — drawing on senior banking and asset management experience.",
+      },
+      {
+        id: "investor-relations",
+        number: "05",
+        title: "Investor Relations",
+        summary: "Investment cases, investor presentations and ongoing reporting.",
+        description:
+          "Investment cases, investor presentations and regular reporting for local and international investors across the life of the project.",
       },
       {
         id: "consultancy",
-        number: "05",
+        number: "06",
         title: "Consultancy",
         summary: "Market entry, feasibility studies, business plans and KPI frameworks.",
         description:
-          "We provide strategic, technical and regulatory consulting: market entry, feasibility studies, business plans, policy and KPI frameworks, and performance-based contracting.",
-      },
-      {
-        id: "waste-transformation",
-        number: "06",
-        title: "Waste Transformation & Circular Economy",
-        summary: "Waste to energy, sustainable fuels, chemicals and recovered materials.",
-        description:
-          "Through our international technology partners, we turn municipal waste, sludge, tires and agricultural waste into energy, sustainable fuels, chemicals and recovered materials — and remediate landfill sites.",
+          "Market entry, feasibility studies, business plans, policy and KPI frameworks, and performance-based contracting for government bodies and international entrants.",
       },
     ],
+    whatWeDeliver: {
+      eyebrow: "Delivery Scope",
+      title: "What We Deliver",
+      subtitle:
+        "Clear deliverables and client alignment across every mandate we undertake.",
+      columns: {
+        service: "Service",
+        deliver: "What we deliver",
+        clients: "Typical clients",
+      },
+      rows: [
+        {
+          service: "Environmental & Waste Projects",
+          deliver:
+            "Technology selection with our partners, feasibility, licensing support, EPC coordination and plant start-up",
+          clients: "Municipalities, industrial groups, developers",
+        },
+        {
+          service: "Industrial & Real Estate Projects",
+          deliver:
+            "Feasibility, partner and contractor selection, project management to time and budget",
+          clients: "Developers, investors, industrial owners",
+        },
+        {
+          service: "Deal Structuring & Negotiation",
+          deliver:
+            "JV, acquisition, BOT and PPP structures, term sheets and negotiation through signature",
+          clients: "Investors, technology partners, government entities",
+        },
+        {
+          service: "Financial Advisory & Funding",
+          deliver:
+            "Financial models; project, asset-based and Islamic finance; debt and equity raising",
+          clients: "Project owners and sponsors",
+        },
+        {
+          service: "Investor Relations",
+          deliver:
+            "Investment cases, investor presentations and regular reporting for the life of the project",
+          clients: "Local and international investors",
+        },
+        {
+          service: "Consultancy",
+          deliver:
+            "Market entry, feasibility studies, business plans, policy and KPI frameworks, performance-based contracting",
+          clients: "Government bodies, international companies entering KSA",
+        },
+      ],
+    },
     wastePortfolio: {
       eyebrow: "Circular Economy Deep-Dive",
-      title: "8 Waste Transformation & Resource Recovery Solutions",
+      title: "Waste-to-Value Solutions",
       subtitle:
-        "Multiple waste streams converted into valuable new resources through our international technology partner network, reducing landfill dependence and supporting national net-zero goals.",
+        "Waste streams are converted into power, fuels, recyclable materials, and chemicals.",
       solutions: [
         {
           title: "Landfill Elimination & Land Remediation",
-          description:
-            "Comprehensive engineering and BOT structures to eliminate active or legacy landfills and rehabilitate affected land for productive reuse.",
+          description: "Clear active or legacy landfills and restore the land for reuse.",
           tag: "Land Rehabilitation",
+          partner: "Partner: CUCDE",
         },
         {
           title: "Municipal Solid Waste to Energy",
-          description:
-            "Large-scale conversion of municipal solid waste into reliable electrical and thermal energy through proven thermal and BOT plant architectures.",
+          description: "Power and heat from household waste, including BOT plants.",
           tag: "Waste-to-Energy",
+          partner: "Partner: CUCDE · CPG",
         },
         {
           title: "Waste Tires to Diesel & Carbon Black",
-          description:
-            "Advanced thermal recovery converting end-of-life tires into high-grade diesel fuel and industrial carbon black.",
+          description: "Thermal recovery of end-of-life tires.",
           tag: "Resource Recovery",
+          partner: "Partner: ARTI",
         },
         {
-          title: "Organic Waste to Sustainable Aviation Fuel",
-          description:
-            "Transforming municipal and commercial organic waste streams into drop-in Sustainable Aviation Fuel (SAF).",
+          title: "Organic Waste to Aviation Fuel",
+          description: "Drop-in sustainable aviation fuel from organic waste.",
           tag: "Sustainable Fuels",
+          partner: "Partner: ARTI",
         },
         {
           title: "Sewage Sludge to Fuels & Chemicals",
-          description:
-            "Converting municipal sewage sludge into sustainable aviation fuel, industrial oils, fuels, and high-value chemicals.",
+          description: "Aviation fuel, industrial oils, fuels and chemicals from sludge.",
           tag: "Sludge Valorization",
+          partner: "Partner: ARTI",
         },
         {
-          title: "Material Recovery Facilities (MRF)",
-          description:
-            "Automated municipal waste sorting, high-efficiency polyolefin & material recovery, and anaerobic digestion systems.",
+          title: "Material Recovery Facilities",
+          description: "Automated sorting, plastic recovery and anaerobic digestion.",
           tag: "Sorting & AD",
+          partner: "Partner: BHS · ENCINA",
         },
         {
-          title: "Sewage Treatment Collaboration (EPC)",
-          description:
-            "End-to-end engineering, procurement, and construction collaboration for modern municipal and industrial sewage treatment plants.",
+          title: "Sewage Treatment (EPC)",
+          description: "Engineering, procurement and construction for treatment plants.",
           tag: "Water & EPC",
+          partner: null as string | null,
         },
         {
-          title: "Agricultural & Agro-Industrial Waste to Power & Cooling",
-          description:
-            "Converting agricultural and agro-industrial residues into clean power, district cooling, and biofuels via our ARTI partnership.",
+          title: "Agricultural Waste to Power & Cooling",
+          description: "Power, district cooling and biofuels from agro-waste.",
           tag: "Agro-Energy",
+          partner: "Partner: ARTI",
         },
       ],
       outputsLabel: "Recovered Resource Value",
@@ -363,9 +558,9 @@ export const en = {
   },
   team: {
     eyebrow: "Our Leadership Team",
-    title: "Decades of Experience. Every Discipline a Deal Needs.",
+    title: "Every Discipline a Deal Needs",
     intro:
-      "Our leaders bring more than 75 years of combined experience across banking and finance, engineering, government, construction, industrial automation and environmental services. This cross-disciplinary depth means we understand every side of the table — and we know how to bring them together.",
+      "75+ years of combined leadership experience across banking, engineering, government and industry. This cross-disciplinary depth means we understand every side of the table — and know how to bring them together.",
     viewProfile: "View Full Profile",
     closeProfile: "Close Profile",
     modalSections: {
@@ -380,7 +575,7 @@ export const en = {
       {
         id: "kamel-mukharesh",
         name: "Kamel N. Mukharesh",
-        role: "Founder, Chairman & CEO",
+        role: "Founder, Chairman & Chief Executive Officer",
         entity: "Green Planet Holding & Oxara Planet Ltd.",
         image: "/images/kamel-mukharesh.png",
         shortHighlight: "45+ years in finance, investment and engineering",
@@ -469,7 +664,7 @@ export const en = {
       {
         id: "mohammed-alsharif",
         name: "Mohammed Alsharif",
-        role: "Executive V.P., Business Development",
+        role: "Executive Vice President, Business Development",
         entity: "Oxara Planet Ltd.",
         image: "/images/mohammed-alsharif.png",
         shortHighlight: "Urban planning, waste management, regulation",
@@ -496,7 +691,7 @@ export const en = {
           experience: [
             {
               org: "Oxara Planet Ltd.",
-              title: "Executive V.P. – Business Development",
+              title: "Executive Vice President, Business Development",
               meta: "Riyadh | Current",
               bullets: [
                 "Leading business development and strategic partnerships in environmental services and circular economy.",
@@ -536,15 +731,15 @@ export const en = {
       {
         id: "khalid-alrasheedi",
         name: "Khalid Alrasheedi",
-        role: "Executive V.P., Project Management & Engineering",
+        role: "Executive Vice President, Project Management & Engineering",
         entity: "Oxara Planet Ltd.",
         image: "/images/khalid-alrasheedi.png",
-        shortHighlight: "Civil engineering, mega contract portfolios",
+        shortHighlight: "Civil engineering, municipal contract portfolios",
         shortBio:
           "A civil engineer and certified project manager. Oversaw SAR 20 billion in city cleaning contracts, a SAR 1 billion landfill portfolio and 350+ landfill sites at the Ministry of Municipalities and Housing. B.Sc. Civil Engineering (KFUPM). PMP® certified.",
         fullProfile: {
           summary:
-            "Certified Project Manager and Civil Engineer with strong experience in mega project management, municipal waste management, engineering analysis, and strategic transformation. Brings practical expertise in planning, technical review, and operational development to support high-impact projects and executive decision-making.",
+            "Certified Project Manager and Civil Engineer with strong experience in project management, municipal waste management, engineering analysis, and strategic transformation. Brings practical expertise in planning, technical review, and operational development to support high-impact projects and executive decision-making.",
           education: [
             "Bachelor of Civil Engineering — King Fahd University of Petroleum and Minerals (KFUPM), Saudi Arabia",
             "Project Management Professional (PMP)® — Project Management Institute (PMI)",
@@ -552,7 +747,7 @@ export const en = {
           languages: [],
           expertise: [
             "Civil Engineering",
-            "Mega Project Management",
+            "Project Management",
             "Waste Management",
             "Consulting Services",
             "Strategic Transformation",
@@ -561,10 +756,10 @@ export const en = {
           experience: [
             {
               org: "Oxara Planet Ltd.",
-              title: "Executive V.P. – Project Management & Engineering",
+              title: "Executive Vice President, Project Management & Engineering",
               meta: "Riyadh | Current",
               bullets: [
-                "Reviews mega projects from engineering, technical, and operational perspectives.",
+                "Reviews large-scale projects from engineering, technical, and operational perspectives.",
                 "Assesses international project opportunities and technical proposals.",
                 "Supports executive decisions on project feasibility, delivery readiness, and strategic direction.",
               ],
@@ -599,7 +794,7 @@ export const en = {
       {
         id: "moneer-khair",
         name: "Moneer Khair",
-        role: "Director of Special Projects",
+        role: "Director, Special Projects",
         entity: "Green Planet Holding",
         image: "/images/moneer-khair.png",
         shortHighlight: "30+ years in construction, automation, infrastructure",
@@ -627,7 +822,7 @@ export const en = {
           experience: [
             {
               org: "Green Planet Holding",
-              title: "Director of Special Projects",
+              title: "Director, Special Projects",
               meta: "Riyadh | Current",
               bullets: [
                 "Leads special projects from feasibility through international partnerships and delivery.",
@@ -663,14 +858,25 @@ export const en = {
           ],
         },
       },
-    ],
+      {
+        id: "nassmah-brooks",
+        name: "Nassmah Brooks",
+        role: "Director, International Projects",
+        entity: "Green Planet Holding & Oxara Planet Ltd.",
+        image: "/images/nassmah-brooks.png",
+        shortHighlight: "30+ years in engineering, energy projects and global partnerships",
+        shortBio:
+          "30+ years in engineering, energy projects and global partnerships, advancing cross-border technology alliances and international project delivery across Saudi Arabia and global markets.",
+        fullProfile: null,
+      },
+    ] as TeamMember[],
     expertiseSection: {
       eyebrow: "Capabilities Matrix",
       title: "Expertise at a Glance",
       items: [
         "Investment & Finance",
         "Engineering",
-        "Mega Project Management",
+        "Project Management",
         "Government & Regulation",
         "Construction & MEP",
         "Industrial Automation",
@@ -680,60 +886,83 @@ export const en = {
     },
   },
   partners: {
-    eyebrow: "Partners & Sectors",
+    eyebrow: "Technology Partners",
     title: "Global Partners, Regional Value",
     subtitle:
       "We connect proven international technology from the United States, China, and Singapore with Saudi and GCC opportunities.",
-    networkHeading: "International Technology Partner Network",
-    countryLabel: "Origin",
-    capabilityLabel: "Core Capability",
+    networkHeading: "Our Technology Partners",
+    networkSubtitle: "Proven international technologies and delivery capabilities",
+    source: "Sources: company websites and announcements (CPG, Encina/BASF, BHS).",
+    tableHeaders: {
+      partner: "Partner",
+      base: "Base",
+      technology: "Technology",
+      credentials: "Credentials",
+    },
     list: [
       {
-        name: "ENCINA",
-        country: "United States",
-        focus: "Polyolefin Recovery & Chemicals",
-        capability:
-          "Plastic waste to high-value aromatic chemicals — converting polyolefin plastic waste into circular chemical feedstocks.",
-      },
-      {
-        name: "ARTI",
-        country: "United States",
-        focus: "Fuels, SAF & Agro-Energy",
-        capability:
-          "Waste and sludge to sustainable aviation fuel; tires to diesel fuels and carbon black; agricultural and agro-industrial waste to power, cooling and fuels.",
-      },
-      {
-        name: "BHS",
-        country: "United States",
-        focus: "Material Recovery & Organics",
-        capability:
-          "Municipal solid waste sorting, advanced material recovery facilities, and anaerobic digestion.",
-      },
-      {
+        id: "cucde",
         name: "CUCDE",
         country: "China",
+        logo: null,
         focus: "BOT Waste-to-Energy & Remediation",
-        capability:
-          "Waste-to-energy through build-operate-transfer (BOT) structures; landfill elimination and land remediation.",
+        capability: "Waste-to-Energy | landfills elimination",
+        technology: "Large Waste-to-Energy (BOT finance), Landfill elimination and land remediation",
+        credentials: "Engineering, Construction, Logistics and O&M",
       },
       {
+        id: "cpg",
         name: "CPG",
         country: "Singapore",
-        focus: "Utility-Scale Waste-to-Energy",
-        capability:
-          "Large-scale waste-to-energy plant engineering, design, and delivery.",
+        logo: "/images/partners/cpg.svg",
+        focus: "Large-Scale Waste-to-Energy",
+        capability: "Large-scale waste-to-energy",
+        technology: "Engineering, design and delivery of large-scale waste-to-energy plants",
+        credentials: "Formerly Singapore’s Public Works Department; 1,500+ staff across Asia-Pacific",
       },
-    ],
+      {
+        id: "encina",
+        name: "ENCINA",
+        country: "USA",
+        logo: "/images/partners/encina.svg",
+        focus: "Polyolefin Recovery & Chemicals",
+        capability: "Plastic waste to aromatic chemicals",
+        technology: "Catalytic conversion of end-of-life plastics into ISCC+ certified circular chemicals",
+        credentials: "Long-term circular benzene offtake agreement with BASF",
+      },
+      {
+        id: "arti",
+        name: "ARTI",
+        country: "USA",
+        logo: "/images/partners/arti.png",
+        focus: "Fuels, SAF & Agro-Energy",
+        capability: "Waste & sludge to fuels",
+        technology:
+          "Organic waste and sludge to aviation and other fuels; Waste tires to diesel and carbon black; agro-waste to fuels",
+        credentials: "Technology developer and Modular Plants delivery",
+      },
+      {
+        id: "bhs",
+        name: "BHS",
+        country: "USA",
+        logo: "/images/partners/bhs.png",
+        focus: "Material Recovery & Organics",
+        capability: "Waste sorting & anaerobic digestion",
+        technology:
+          "Material recovery facilities with advanced robotized sorting. Anaerobic digestion of residual organics",
+        credentials: "Founded 1976 in Eugene, Oregon; MRFs - Los Angeles, Monterey, Aberdeen and others",
+      },
+    ] as PartnerItem[],
     sectorsHeading: "7 Sectors We Serve",
     sectorsSubtitle:
       "Cross-sector fluency enabling bankable structures across private industry, institutional capital, and public infrastructure.",
     sectors: [
       {
-        title: "Industrial & Manufacturing",
+        title: "Industrial",
         description: "Large-scale industrial plants, polyolefin & chemical facilities, and industrial automation.",
       },
       {
-        title: "Real Estate & Urban Development",
+        title: "Real Estate",
         description: "Flagship commercial, residential, and mixed-use urban infrastructure developments.",
       },
       {
@@ -741,11 +970,11 @@ export const en = {
         description: "Municipal utilities, water and sewage networks, and build-operate-transfer public assets.",
       },
       {
-        title: "Energy & Sustainable Fuels",
+        title: "Energy & Fuels",
         description: "Waste-to-energy plants, sustainable aviation fuel (SAF), diesel recovery, and district cooling.",
       },
       {
-        title: "Waste & Environment",
+        title: "Environment",
         description: "Landfill elimination, land remediation, material recovery facilities, and circular economy programs.",
       },
       {
@@ -753,7 +982,7 @@ export const en = {
         description: "Project finance, Islamic & asset-based structuring, institutional capital raising, and JVs.",
       },
       {
-        title: "Government & Municipalities",
+        title: "Government",
         description: "Performance-based contracting, regulatory policy, KPI frameworks, and PPP execution.",
       },
     ],
@@ -768,7 +997,6 @@ export const en = {
       location: "Headquarters",
       website: "Website",
       email: "Email",
-      phone: "Phone",
     },
     form: {
       heading: "Start a Conversation",
@@ -779,8 +1007,6 @@ export const en = {
       companyPlaceholder: "e.g., Horizon Capital Partners",
       email: "Business Email",
       emailPlaceholder: "name@company.com",
-      phone: "Phone Number",
-      phonePlaceholder: "+966 5X XXX XXXX",
       role: "I am an",
       roles: [
         { value: "investor", label: "Investor" },
@@ -794,7 +1020,6 @@ export const en = {
         name: "Please enter your full name.",
         company: "Please enter your company or institution name.",
         email: "Please enter a valid business email address.",
-        phone: "Please enter a contact phone number.",
         message: "Please provide a brief description of your inquiry (at least 10 characters).",
       },
       success: {
@@ -805,7 +1030,8 @@ export const en = {
     },
   },
   footer: {
-    tagline: "Green Planet Holding & Oxara Planet Ltd. — Saudi-led. Globally connected. Built to deliver.",
+    tagline:
+      "Green Planet Holding & Oxara Planet Ltd. — Advanced Waste Management Solutions — Saudi Arabia & GCC.",
     quickLinks: "Navigation",
     entities: "Our Group",
     contact: "Riyadh Office",

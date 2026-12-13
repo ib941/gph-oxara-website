@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, Globe, Mail, Phone } from "lucide-react";
+import { MapPin, Globe, Mail } from "lucide-react";
 import type { Dictionary } from "@/dictionaries/en";
 import type { Locale } from "@/lib/i18n";
 import BrandLogos from "./BrandLogos";
@@ -77,10 +77,6 @@ export default function Footer({
                 >
                   {dict.brand.email}
                 </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#22C55E]" aria-hidden="true" />
-                <span dir="ltr">{dict.brand.phone}</span>
               </li>
             </ul>
           </div>
