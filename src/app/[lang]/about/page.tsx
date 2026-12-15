@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { Compass, Target, ShieldCheck, Globe2, Layers, Award, Check, Sparkles } from "lucide-react";
+import { Compass, Target, ShieldCheck, Globe2, Layers, Award, Check, Sparkles, Cpu } from "lucide-react";
 import { isValidLocale } from "@/lib/i18n";
 import { getDictionary } from "@/dictionaries";
 import PageHeader from "@/components/PageHeader";
@@ -44,7 +44,7 @@ export default async function AboutPage({
         imageSrc="/images/about-cover.png"
       />
 
-      {/* Story & Dual Entities */}
+      {/* Story & Integrated Platform */}
       <section className="bg-white py-20 sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
@@ -77,13 +77,9 @@ export default async function AboutPage({
                           className="h-14 w-auto object-contain"
                         />
                       ) : (
-                        <Image
-                          src="/images/oxara-logo.png"
-                          alt={entity.name}
-                          width={140}
-                          height={57}
-                          className="h-9 w-auto object-contain"
-                        />
+                        <span className="inline-flex h-12 w-12 items-center justify-center rounded-md bg-[#0A2220] text-[#22C55E]">
+                          <Cpu className="h-6 w-6" aria-hidden="true" />
+                        </span>
                       )}
                     </div>
                     <h3 className="text-xl font-bold text-[#0A2220]">
@@ -111,6 +107,33 @@ export default async function AboutPage({
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Corporate Overview Video */}
+      <section className="border-t border-[#E2E8E4] bg-[#F6F8F7] py-20 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <FadeUp>
+            <SectionHeading
+              eyebrow={about.video.eyebrow}
+              title={about.video.title}
+              subtitle={about.video.subtitle}
+              className="mb-10 max-w-3xl"
+            />
+          </FadeUp>
+
+          <FadeUp delay={0.08}>
+            <div className="w-full overflow-hidden rounded-none border border-[#0A2220]/15 bg-[#0A2220]">
+              <video
+                className="block aspect-video w-full bg-[#0A2220]"
+                controls
+                playsInline
+                preload="metadata"
+              >
+                <source src="/videos/green-planet-overview.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </FadeUp>
         </div>
       </section>
 

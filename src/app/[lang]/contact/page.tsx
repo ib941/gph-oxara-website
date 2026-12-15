@@ -57,7 +57,7 @@ export default async function ContactPage({
                 <h2 className="text-xl font-bold text-white">
                   {contact.detailsHeading}
                 </h2>
-                <p className="mt-2 text-sm text-white/75">{brand.combined}</p>
+                <p className="mt-2 text-sm text-white/75">{brand.gph}</p>
 
                 <dl className="mt-8 space-y-6">
                   <div className="flex items-start gap-3.5">

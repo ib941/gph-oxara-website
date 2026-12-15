@@ -40,8 +40,6 @@ export const en = {
   dir: "ltr" as "ltr" | "rtl",
   brand: {
     gph: "Green Planet Holding",
-    oxara: "Oxara Planet Ltd.",
-    combined: "Green Planet Holding & Oxara Planet Ltd.",
     location: "Riyadh, Kingdom of Saudi Arabia",
     website: "www.greenplanet.com.sa",
     email: "km@greenplanet.com.sa",
@@ -61,39 +59,39 @@ export const en = {
   },
   meta: {
     home: {
-      title: "Green Planet Holding & Oxara Planet Ltd. | Developing Waste & Environmental Projects",
+      title: "Green Planet Holding | Developing Waste & Environmental Projects",
       description:
         "We develop, finance and deliver waste management projects in Saudi Arabia and the GCC.",
     },
     about: {
-      title: "About Us | Green Planet Holding & Oxara Planet Ltd.",
+      title: "About Us | Green Planet Holding",
       description:
         "Saudi-led, Saudi-managed group connecting capital, technology and expertise to deliver lasting economic and environmental value across Saudi Arabia & GCC.",
     },
     services: {
-      title: "What We Do & Services | Green Planet Holding & Oxara Planet Ltd.",
+      title: "What We Do & Services | Green Planet Holding",
       description:
         "Environmental and waste projects, industrial and real estate projects, deal structuring, financial advisory, investor relations, and consultancy.",
     },
     team: {
-      title: "Leadership Team | Green Planet Holding & Oxara Planet Ltd.",
+      title: "Leadership Team | Green Planet Holding",
       description:
         "75+ years of combined leadership experience across banking, engineering, government and industry.",
     },
     partners: {
-      title: "Technology Partners & Sectors | Green Planet Holding & Oxara Planet Ltd.",
+      title: "Technology Partners & Sectors | Green Planet Holding",
       description:
         "Proven international technologies and delivery capabilities from CUCDE, CPG, ENCINA, ARTI, and BHS.",
     },
     contact: {
-      title: "Contact Us | Green Planet Holding & Oxara Planet Ltd.",
+      title: "Contact Us | Green Planet Holding",
       description:
-        "Connect with Green Planet Holding & Oxara Planet Ltd. in Riyadh for waste management, environmental, and infrastructure projects.",
+        "Connect with Green Planet Holding in Riyadh for waste management, environmental, and infrastructure projects.",
     },
   },
   home: {
     hero: {
-      eyebrow: "Green Planet Holding · Oxara Planet Ltd. · Riyadh",
+      eyebrow: "Green Planet Holding · Riyadh",
       headline: "Developing Waste & Environmental Projects.",
       subheadline:
         "We develop, finance and deliver waste management projects in Saudi Arabia and the GCC.",
@@ -132,8 +130,8 @@ export const en = {
             "Sources equity and funding, structures ventures, and holds long-term equity across waste management and environmental projects.",
         },
         {
-          name: "Oxara Planet Ltd.",
-          role: "Engineering, Due Diligence & Delivery",
+          name: "Engineering & Delivery",
+          role: "Due Diligence, Technology & Execution",
           description:
             "Evaluates technologies, runs technical-commercial due diligence, and manages project delivery through handover.",
         },
@@ -300,10 +298,10 @@ export const en = {
     title: "Saudi-Led. Globally Connected. Built to Deliver.",
     lead: "One team, from opportunity to delivery — turning sound ideas into bankable, delivered environmental and infrastructure projects.",
     storyParagraphs: [
-      "Green Planet Holding sources equity and funding, structures ventures, and holds long-term equity. Oxara Planet Ltd. and our engineering team evaluate technologies, run due diligence and manage delivery.",
+      "Green Planet Holding sources equity and funding, structures ventures, and holds long-term equity. Our engineering team evaluates technologies, runs due diligence and manages delivery.",
       "Our strength is our people: decades of senior experience across finance, engineering, government regulation, construction and industrial operations. That cross-sector depth lets us see a project the way every stakeholder sees it — the investor, the regulator, the engineer and the operator.",
     ],
-    entitiesHeading: "Two Complementary Entities",
+    entitiesHeading: "Integrated Platform",
     entities: [
       {
         name: "Green Planet Holding",
@@ -316,8 +314,8 @@ export const en = {
         ],
       },
       {
-        name: "Oxara Planet Ltd.",
-        subtitle: "Engineering, Due Diligence & Delivery",
+        name: "Engineering & Delivery",
+        subtitle: "Due Diligence, Technology & Execution",
         points: [
           "Evaluates technologies and runs technical-commercial due diligence",
           "Optimizes feasibility, regulatory compliance, and performance-based contracting",
@@ -326,6 +324,12 @@ export const en = {
         ],
       },
     ],
+    video: {
+      eyebrow: "CORPORATE OVERVIEW",
+      title: "Transforming Waste into Value Across Saudi Arabia",
+      subtitle:
+        "A 4-minute look at the Kingdom's waste challenge, Riyadh's operations, and how Green Planet delivers end-to-end environmental infrastructure.",
+    },
     vision: {
       label: "Our Vision",
       text: "To be among the region's trusted partners for projects creating lasting economic and environmental value.",
@@ -336,7 +340,7 @@ export const en = {
     },
     whyUs: {
       eyebrow: "Our Advantage",
-      title: "Why Green Planet & Oxara",
+      title: "Why Green Planet Holding",
       pillars: [
         {
           title: "Saudi Leadership",
@@ -578,7 +582,7 @@ export const en = {
         id: "kamel-mukharesh",
         name: "Kamel N. Mukharesh",
         role: "Founder, Chairman & Chief Executive Officer",
-        entity: "Green Planet Holding & Oxara Planet Ltd.",
+        entity: "Green Planet Holding",
         image: "/images/kamel-mukharesh.png",
         shortHighlight: "45+ years in finance, investment and engineering",
         shortBio:
@@ -607,22 +611,12 @@ export const en = {
           experience: [
             {
               org: "Green Planet Holding",
-              title: "Founder & Chairman",
+              title: "Founder, Chairman & CEO",
               meta: "Riyadh | Current",
               bullets: [
                 "Leads the strategic direction, investment agenda, and growth vision of the holding company.",
-                "Oversees business development, partnerships, and portfolio expansion across sustainable and industrial sectors.",
-                "Guides long-term value creation through structured ventures and cross-border opportunities.",
-              ],
-            },
-            {
-              org: "Oxara Planet Ltd.",
-              title: "Founder & CEO",
-              meta: "Riyadh | Current",
-              bullets: [
-                "Leads large international engineering projects and emerging opportunities.",
-                "Evaluates projects, optimizes feasibility, and assesses technical-commercial fit.",
-                "Supports strategic partnerships, project development, and sustainable business growth.",
+                "Oversees business development, engineering evaluation, partnerships, and portfolio expansion across sustainable and industrial sectors.",
+                "Evaluates projects, optimizes feasibility, and guides long-term value creation through structured ventures and cross-border opportunities.",
               ],
             },
             {
@@ -739,7 +733,7 @@ export const en = {
         id: "mohammed-alsharif",
         name: "Mohammed Alsharif",
         role: "Executive Vice President, Business Development",
-        entity: "Oxara Planet Ltd.",
+        entity: "Green Planet Holding",
         image: "/images/mohammed-alsharif.png",
         shortHighlight: "Urban planning, waste management, regulation",
         shortBio:
@@ -764,7 +758,7 @@ export const en = {
           ],
           experience: [
             {
-              org: "Oxara Planet Ltd.",
+              org: "Green Planet Holding",
               title: "Executive Vice President, Business Development",
               meta: "Riyadh | Current",
               bullets: [
@@ -806,7 +800,7 @@ export const en = {
         id: "khalid-alrasheedi",
         name: "Khalid Alrasheedi",
         role: "Executive Vice President, Project Management & Engineering",
-        entity: "Oxara Planet Ltd.",
+        entity: "Green Planet Holding",
         image: "/images/khalid-alrasheedi.png",
         shortHighlight: "Civil engineering, municipal contract portfolios",
         shortBio:
@@ -829,7 +823,7 @@ export const en = {
           ],
           experience: [
             {
-              org: "Oxara Planet Ltd.",
+              org: "Green Planet Holding",
               title: "Executive Vice President, Project Management & Engineering",
               meta: "Riyadh | Current",
               bullets: [
@@ -1090,14 +1084,14 @@ export const en = {
       },
       success: {
         title: "Inquiry Received",
-        body: "Thank you for contacting Green Planet Holding & Oxara Planet Ltd. Our executive team in Riyadh will review your submission and respond promptly.",
+        body: "Thank you for contacting Green Planet Holding. Our executive team in Riyadh will review your submission and respond promptly.",
         reset: "Send Another Inquiry",
       },
     },
   },
   footer: {
     tagline:
-      "Green Planet Holding & Oxara Planet Ltd. — Advanced Waste Management Solutions — Saudi Arabia & GCC.",
+      "Green Planet Holding — Advanced Waste Management Solutions — Saudi Arabia & GCC.",
     quickLinks: "Navigation",
     entities: "Our Group",
     contact: "Riyadh Office",

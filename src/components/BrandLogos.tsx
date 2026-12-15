@@ -5,17 +5,14 @@ import type { Locale } from "@/lib/i18n";
 export default function BrandLogos({
   lang,
   gphLabel,
-  oxaraLabel,
   size = "sm",
   variant = "horizontal",
 }: {
   lang: Locale;
   gphLabel: string;
-  oxaraLabel: string;
   size?: "sm" | "md";
   variant?: "horizontal" | "stacked";
 }) {
-  const oxaraHeight = size === "md" ? "h-7 sm:h-8" : "h-6 sm:h-7";
   const gphSrc =
     variant === "stacked"
       ? "/images/gp-logo-stacked-light.png"
@@ -30,8 +27,8 @@ export default function BrandLogos({
   return (
     <Link
       href={`/${lang}`}
-      className="inline-flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1DB954] rounded-md"
-      aria-label={`${gphLabel} & ${oxaraLabel}`}
+      className="inline-flex items-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1DB954] rounded-md"
+      aria-label={gphLabel}
     >
       <Image
         src={gphSrc}
@@ -41,17 +38,6 @@ export default function BrandLogos({
         className={gphClass}
         priority={size === "sm"}
       />
-      <span className="h-6 w-px bg-white/20" aria-hidden="true" />
-      <span className="inline-flex items-center rounded bg-white/95 px-2.5 py-1 shadow-xs transition-colors group-hover:bg-white">
-        <Image
-          src="/images/oxara-logo.png"
-          alt={oxaraLabel}
-          width={140}
-          height={57}
-          className={`${oxaraHeight} w-auto object-contain`}
-          priority={size === "sm"}
-        />
-      </span>
     </Link>
   );
 }

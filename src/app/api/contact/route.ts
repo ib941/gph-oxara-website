@@ -7,11 +7,16 @@ const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
 const RATE_LIMIT_MAX_ENTRIES = 1_000;
 
-const ALLOWED_PROD_HOSTS = new Set([
-  "greenplanet.com.sa",
-  "www.greenplanet.com.sa",
-  "gph-oxara-website.vercel.app",
-]);
+const ALLOWED_PROD_HOSTS = new Set(
+  [
+    "greenplanet.com.sa",
+    "www.greenplanet.com.sa",
+    process.env.VERCEL_URL,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  ]
+    .filter((host): host is string => Boolean(host))
+    .map((host) => host.replace(/^https?:\/\//i, "").split("/")[0].toLowerCase())
+);
 
 const ALLOWED_DEV_HOSTS = new Set(["localhost", "127.0.0.1"]);
 
@@ -188,7 +193,7 @@ export async function POST(request: Request) {
       <tr>
         <td style="background-color:#0A2220;padding:24px 28px;border-bottom:3px solid #1DB954;">
           <p style="margin:0;font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#22C55E;">
-            Green Planet Holding &amp; Oxara Planet Ltd.
+            Green Planet Holding
           </p>
           <h1 style="margin:8px 0 0;font-size:20px;line-height:1.3;color:#ffffff;">
             New Executive Website Inquiry
@@ -235,7 +240,7 @@ export async function POST(request: Request) {
 </html>`;
 
   const text = [
-    "Green Planet Holding & Oxara Planet Ltd. — New Website Inquiry",
+    "Green Planet Holding — New Website Inquiry",
     "",
     `Name: ${safeSubjectName}`,
     `Company: ${company ? stripHeaderBreaks(company) : "—"}`,

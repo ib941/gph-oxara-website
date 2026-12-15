@@ -14,8 +14,13 @@ export default function PartnersStrip({
   linkToPage?: boolean;
 }) {
   return (
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-6 lg:grid-cols-5">
       {partners.map((partner, idx) => {
+        const spanClass =
+          idx < 3
+            ? "sm:col-span-2 lg:col-span-1"
+            : "sm:col-span-3 lg:col-span-1";
+
         const content = (
           <div className="flex h-full flex-col justify-between rounded-lg border border-[#E2E8E4] bg-white p-6 transition-all hover:border-[#1DB954] hover:shadow-md">
             <div>
@@ -38,7 +43,11 @@ export default function PartnersStrip({
         );
 
         return (
-          <FadeUp key={partner.id} delay={idx * 0.05} className="h-full">
+          <FadeUp
+            key={partner.id}
+            delay={idx * 0.05}
+            className={`h-full ${spanClass}`}
+          >
             {linkToPage ? (
               <Link href={`/${lang}/partners`} className="block h-full">
                 {content}

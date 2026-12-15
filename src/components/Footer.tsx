@@ -28,7 +28,6 @@ export default function Footer({
             <BrandLogos
               lang={lang}
               gphLabel={dict.brand.gph}
-              oxaraLabel={dict.brand.oxara}
               size="md"
               variant="stacked"
             />
@@ -84,7 +83,7 @@ export default function Footer({
 
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © 2026 {dict.brand.combined}. {dict.footer.rights}
+            © 2026 {dict.brand.gph}. {dict.footer.rights}
           </p>
           <p>{dict.brand.location}</p>
         </div>

@@ -60,7 +60,6 @@ export default function Navbar({
         <BrandLogos
           lang={lang}
           gphLabel={dict.brand.gph}
-          oxaraLabel={dict.brand.oxara}
         />
 
         <nav className="hidden lg:flex items-center gap-7" aria-label="Main navigation">
