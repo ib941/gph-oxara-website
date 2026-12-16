@@ -97,12 +97,24 @@ export default async function PartnersPage({
                       className={idx % 2 === 1 ? "bg-[#F6F8F7]/70" : "bg-white"}
                     >
                       <td className="px-6 py-5 align-middle">
-                        <div className="flex flex-col gap-2">
+                        {partner.website ? (
+                          <a
+                            href={partner.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={
+                              lang === "ar"
+                                ? `زيارة موقع ${partner.name}`
+                                : `Visit ${partner.name} website`
+                            }
+                            title={partner.website}
+                            className="inline-flex items-center rounded-md transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1DB954]"
+                          >
+                            <PartnerLogo name={partner.name} logo={partner.logo} />
+                          </a>
+                        ) : (
                           <PartnerLogo name={partner.name} logo={partner.logo} />
-                          <span className="text-xs font-bold text-[#0A2220]">
-                            {partner.name}
-                          </span>
-                        </div>
+                        )}
                       </td>
                       <td className="px-6 py-5 align-middle">
                         <span className="inline-block rounded bg-[#F6F8F7] px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-[#1DB954]">

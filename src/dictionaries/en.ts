@@ -29,6 +29,7 @@ export interface PartnerItem {
   name: string;
   country: string;
   logo: string | null;
+  website: string | null;
   focus: string;
   capability: string;
   technology: string;
@@ -962,6 +963,7 @@ export const en = {
         name: "CUCDE",
         country: "China",
         logo: null,
+        website: null,
         focus: "BOT Waste-to-Energy & Remediation",
         capability: "Waste-to-Energy | landfills elimination",
         technology: "Large Waste-to-Energy (BOT finance), Landfill elimination and land remediation",
@@ -972,6 +974,7 @@ export const en = {
         name: "CPG",
         country: "Singapore",
         logo: "/images/partners/cpg.svg",
+        website: "https://cpgcorp.com.sg/",
         focus: "Large-Scale Waste-to-Energy",
         capability: "Large-scale waste-to-energy",
         technology: "Engineering, design and delivery of large-scale waste-to-energy plants",
@@ -982,6 +985,7 @@ export const en = {
         name: "ENCINA",
         country: "USA",
         logo: "/images/partners/encina.svg",
+        website: "https://www.encina.com/",
         focus: "Polyolefin Recovery & Chemicals",
         capability: "Plastic waste to aromatic chemicals",
         technology: "Catalytic conversion of end-of-life plastics into ISCC+ certified circular chemicals",
@@ -992,6 +996,7 @@ export const en = {
         name: "ARTI",
         country: "USA",
         logo: "/images/partners/arti.png",
+        website: "https://americanrenewabletech.com/",
         focus: "Fuels, SAF & Agro-Energy",
         capability: "Waste & sludge to fuels",
         technology:
@@ -1003,6 +1008,7 @@ export const en = {
         name: "BHS",
         country: "USA",
         logo: "/images/partners/bhs.png",
+        website: "https://www.bhs.com/",
         focus: "Material Recovery & Organics",
         capability: "Waste sorting & anaerobic digestion",
         technology:
